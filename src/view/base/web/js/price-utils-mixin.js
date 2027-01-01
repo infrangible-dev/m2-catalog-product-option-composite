@@ -17,10 +17,11 @@ define([
             }
 
             const name = $(element).attr('name'),
-                matches = (name.match(/\[([^\]]+)]/g) || []).length;
+                matches = (name.match(/\[(\d+)]/g) || []).length;
 
             if (matches > 1) {
-                const re = /\[([^\]]+)]/g;
+                // only numbers: date options have names like options[9][month]
+                const re = /\[(\d+)]/g;
 
                 let id,
                     match;

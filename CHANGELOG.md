@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.0.5
+
+### Fixed
+
+- Luma: on products with a date option that is shown as drop-downs, the prices of all options were no longer added to
+  the price of the product. The script took "month" from the name of the field as the ID of the option.
+
 ## 6.0.4
 
 ### Fixed
