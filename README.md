@@ -52,6 +52,12 @@ The module also restricts the custom options of
 [Infrangible Catalog Product Option Offer](https://www.infrangible.dev/modules/catalog-product-option-offer) to the
 selected children of cart items.
 
+## Hyvä
+
+For stores with a Hyvä theme, install
+[Infrangible Catalog Product Option Composite Hyvä](https://www.infrangible.dev/modules/catalog-product-option-composite-hyva)
+(`infrangible/m2-catalog-product-option-composite-hyva`) as well.
+
 ## Requirements
 
 - Magento Open Source or Adobe Commerce 2.4.6 or newer
