@@ -1,5 +1,14 @@
 # Changelog
 
+## 6.0.4
+
+### Fixed
+
+- Required custom options that are restricted to some children no longer block the purchase of the other children:
+  an option is required only if it, and at least one of its values, is available for the selected variant or the
+  selected products of the bundle. Before, products without the option were refused with "The product's required
+  option(s) weren't entered".
+
 ## 6.0.3
 
 ### Changed

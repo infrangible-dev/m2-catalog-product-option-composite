@@ -12,6 +12,7 @@ namespace Infrangible\CatalogProductOptionComposite\Plugin\Checkout\Model;
 
 use FeWeDev\Base\Variables;
 use Infrangible\CatalogProductOptionComposite\Helper\Data;
+use Infrangible\CatalogProductOptionComposite\Helper\Selection;
 use Infrangible\Core\Helper\Stores;
 use Magento\Bundle\Model\Product\Type;
 use Magento\Catalog\Api\ProductRepositoryInterface;
@@ -30,12 +31,14 @@ class Cart
      * @param ProductRepositoryInterface $productRepository
      * @param Variables $variables
      * @param Data $helper
+     * @param Selection $selection
      */
     public function __construct(
         protected Stores $storeHelper,
         protected ProductRepositoryInterface $productRepository,
         protected Variables $variables,
-        protected Data $helper
+        protected Data $helper,
+        protected Selection $selection
     ) {
     }
 
@@ -65,7 +68,7 @@ class Cart
             return [$productInfo, $requestInfo];
         }
 
-        $selectedProductIds = $this->getSelectedProductIds($product, $requestInfo[ 'bundle_option' ] ?? []);
+        $selectedProductIds = $this->selection->getBundleProductIds($product, $requestInfo[ 'bundle_option' ] ?? []);
         $selectedOptions = $requestInfo[ 'options' ];
 
         /** @var Option $option */
@@ -82,52 +85,6 @@ class Cart
         $requestInfo[ 'options' ] = $selectedOptions;
 
         return [$productInfo, $requestInfo];
-    }
-
-    /**
-     * Returns the selected products of the bundle as "<bundle option id>_<product id>".
-     *
-     * @param Product $product
-     * @param mixed $selectedBundleOptions bundle option id => selection id or list of selection ids
-     *
-     * @return string[]
-     */
-    private function getSelectedProductIds(Product $product, mixed $selectedBundleOptions): array
-    {
-        $typeInstance = $product->getTypeInstance();
-
-        if (! is_array($selectedBundleOptions) || count($selectedBundleOptions) === 0 ||
-            ! $typeInstance instanceof Type) {
-
-            return [];
-        }
-
-        $selectedSelectionIds = [];
-
-        foreach ($selectedBundleOptions as $bundleOptionId => $selectionIds) {
-            foreach (is_array($selectionIds) ? $selectionIds : [$selectionIds] as $selectionId) {
-                if (is_scalar($selectionId)) {
-                    $selectedSelectionIds[ sprintf('%s_%s', $bundleOptionId, $selectionId) ] = true;
-                }
-            }
-        }
-
-        $selectedProductIds = [];
-
-        $selections = $typeInstance->getSelectionsCollection(array_keys($selectedBundleOptions), $product);
-
-        /** @var Product $selection */
-        foreach ($selections as $selection) {
-            $bundleOptionId = $this->variables->stringValue($selection->getData('option_id'));
-            $selectionId = $this->variables->stringValue($selection->getData('selection_id'));
-
-            if (isset($selectedSelectionIds[ sprintf('%s_%s', $bundleOptionId, $selectionId) ])) {
-                $selectedProductIds[] =
-                    sprintf('%s_%s', $bundleOptionId, $this->variables->stringValue($selection->getId()));
-            }
-        }
-
-        return $selectedProductIds;
     }
 
     /**

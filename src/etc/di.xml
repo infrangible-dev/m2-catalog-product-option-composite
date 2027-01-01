@@ -11,4 +11,14 @@
             <argument name="productHelper" xsi:type="object">Infrangible\Core\Helper\Product\Proxy</argument>
         </arguments>
     </type>
+    <!-- custom options that are hidden for the selected children are not required -->
+    <type name="Magento\Catalog\Model\Product\Option\Type\DefaultType">
+        <plugin name="infrangible_catalogproductoptioncomposite" type="Infrangible\CatalogProductOptionComposite\Plugin\Catalog\Model\Product\Option\Type\DefaultType"/>
+    </type>
+    <type name="Magento\Bundle\Model\Product\Type">
+        <plugin name="infrangible_catalogproductoptioncomposite" type="Infrangible\CatalogProductOptionComposite\Plugin\Catalog\Model\Product\Type\AbstractType"/>
+    </type>
+    <type name="Magento\ConfigurableProduct\Model\Product\Type\Configurable">
+        <plugin name="infrangible_catalogproductoptioncomposite" type="Infrangible\CatalogProductOptionComposite\Plugin\Catalog\Model\Product\Type\AbstractType"/>
+    </type>
 </config>

@@ -12,6 +12,7 @@ namespace Infrangible\CatalogProductOptionComposite\Test\Unit\Plugin\Checkout\Mo
 
 use FeWeDev\Base\Variables;
 use Infrangible\CatalogProductOptionComposite\Helper\Data;
+use Infrangible\CatalogProductOptionComposite\Helper\Selection;
 use Infrangible\CatalogProductOptionComposite\Plugin\Checkout\Model\Cart;
 use Infrangible\CatalogProductOptionComposite\Test\Unit\Models;
 use Infrangible\Core\Helper\Stores;
@@ -97,11 +98,15 @@ class CartTest extends TestCase
      */
     private function createPlugin(): Cart
     {
+        $variables = new Variables();
+        $helper = new Data($this->createStub(ManagerInterface::class), $variables);
+
         return new Cart(
             $this->createStub(Stores::class),
             $this->createStub(ProductRepositoryInterface::class),
-            new Variables(),
-            new Data($this->createStub(ManagerInterface::class), new Variables())
+            $variables,
+            $helper,
+            new Selection($variables, $helper)
         );
     }
 

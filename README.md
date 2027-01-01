@@ -16,6 +16,8 @@ for all children.
   option, with their own price box, and only when one of the products is selected. When the bundle is added to the
   cart, the values of options for products that were not selected are removed.
 
+An option can be restricted and required at the same time: it is required only for the children it is available for.
+
 ## Custom options of bundle items in the cart
 
 Bundle items in the cart get the link **Edit Options** (Stores > Configuration > Infrangible Solutions > Catalog
